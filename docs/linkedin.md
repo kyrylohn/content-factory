@@ -1,40 +1,43 @@
-# LinkedIn — розділ Projects
+# LinkedIn: Projects section
 
-**Назва:** Content Factory — автоматизована мережа Telegram-каналів
-**Період:** 2026, ~5 місяців
-**Навички:** n8n · Python · LLM / Prompt Engineering · Telegram Bot API · Docker · Cloudflare · Automation
+**Name:** Content Factory: automated Telegram media network
+**Dates:** 2026, ~5 months (freelance)
+**Skills:** n8n · Python · LLM / Prompt Engineering · Telegram Bot API · Docker · Cloudflare · Automation
 
-**Опис (EN):**
-Designed and ran an automation platform for a client's network of 7 Telegram channels
-(news, recipes, deals, AliExpress finds, driving tests, relocation, fun facts).
-n8n pipelines collected content from RSS, TikTok and deal feeds, rewrote it with LLMs
-(GPT, Grok experiments), found images via SerpAPI and published via the Telegram Bot API —
-up to 3 pipelines per channel for different post types. Python bots handled an admin panel
-and mirror channels for ads and join requests. Infra: cloud VM, nginx, Cloudflare Tunnel,
-VPN-only admin access, secrets in a password manager. Largest channels reached 34K and 14.5K subscribers.
+**Description (EN):**
+Designed and ran a content automation platform for a network of 7+ Telegram channels plus mirrors
+(50K+ subscribers combined): news, recipes, deals, marketplace finds and more.
+n8n pipelines collected content from RSS, TikTok and deal feeds, rewrote it with LLMs, found images
+via SerpAPI and published through the Telegram Bot API, with up to 3 pipelines per channel for different post types.
+A Python admin bot let the operator approve posts and manage mirror channels.
+Infra: Docker on a cloud VM, nginx, Cloudflare Tunnel, secrets in a password manager.
+Write-up and architecture: github.com/kyrylohn/content-factory
 
 **Опис (UA):**
-Спроєктував і запустив платформу автоматизації для мережі з 7 Telegram-каналів клієнта
-(новини, рецепти, знижки, знахідки з AliExpress, ПДР, переїзд, цікаві факти).
-Пайплайни n8n збирали контент з RSS, TikTok і стрічок акцій, переписували його LLM
-(GPT, тести Grok), підбирали зображення через SerpAPI і публікували через Telegram Bot API —
-до 3 пайплайнів на канал для різних типів постів. Python-боти — адмінка й дзеркала каналів
-для реклами та заявок. Інфраструктура: хмарна VM, nginx, Cloudflare Tunnel, доступ адміна лише через VPN,
-секрети в менеджері паролів. Найбільші канали — 34K і 14.5K підписників.
+Спроєктував і запустив платформу автоматизації контенту для мережі з 7+ Telegram-каналів і дзеркал
+(разом 50K+ підписників): новини, рецепти, знижки, знахідки з маркетплейсів тощо.
+Пайплайни n8n збирали контент з RSS, TikTok і стрічок акцій, переписували його LLM, підбирали зображення
+через SerpAPI і публікували через Telegram Bot API: до 3 пайплайнів на канал для різних типів постів.
+Python-бот-адмінка: модерація постів і керування дзеркалами.
+Інфраструктура: Docker на хмарній VM, nginx, Cloudflare Tunnel, секрети в менеджері паролів.
 
-# Пост (варіант)
+# Post draft (UA)
 
-Кілька місяців тому я передав клієнту проєкт, яким пишаюсь: «контент-фабрику» на 7 Telegram-каналів.
+Нещодавно завершив і передав проєкт, яким пишаюсь: «контент-фабрику» для мережі Telegram-каналів.
 
-Що всередині:
-🔹 n8n — до 3 пайплайнів на канал: джерело → LLM → картинка → публікація
-🔹 джерела: RSS, TikTok-рецепти, стрічки акцій
-🔹 LLM: GPT різних моделей, експерименти з Grok і n8n Nod
-🔹 SerpAPI для зображень, Python-боти для адмінки й дзеркал
-🔹 VM + nginx + Cloudflare Tunnel, доступ лише через VPN
+Цифри: 7+ каналів і дзеркала, 50K+ підписників, до 3 пайплайнів на канал, ~5 місяців у продакшні.
 
-Головний урок: робіть пайплайн на *тип посту*, а не на канал, — і завжди ставте дедуплікацію перед LLM.
+Як це працює:
+🔹 n8n: джерело → фільтр і дедуплікація → LLM → картинка/відео → публікація
+🔹 джерела: RSS, TikTok-рецепти, стрічки акцій; зображення через SerpAPI
+🔹 бот-адмінка в Telegram: схвалити, відредагувати чи пропустити пост
+🔹 Docker на VM, Cloudflare Tunnel, жодного відкритого порту
 
-Опис архітектури: github.com/kyrylohn/content-factory
+Що я зробив би інакше сьогодні (і описав у репо): n8n у queue mode, історія постів у Postgres,
+LLM-шлюз з fallback і підрахунком вартості, промпти в git, Cloudflare Access замість VPN.
 
-#automation #n8n #AI #Telegram #LLM
+Головний урок: один workflow на *тип посту*, а не на канал, і дедуплікація до виклику LLM.
+
+Схема й опис: github.com/kyrylohn/content-factory
+
+#automation #n8n #AI #Telegram #LLM #DevOps
