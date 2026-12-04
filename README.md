@@ -73,8 +73,13 @@ The production version was a simpler single-VM setup; the section
 ### Secrets and devices
 
 - Bot tokens and API keys live in a **secret store** and are injected at deploy time. Nothing sensitive is kept in workflow JSON.
-- Channel admin accounts are isolated on dedicated **GrapheneOS** phones, so a compromised laptop
-  cannot take over the channels.
+- **Every bot had its own phone number and its own set of Telegram accounts** to work with.
+  These accounts live on **Google Pixel phones running GrapheneOS**: each bot gets a separate
+  user profile with its own SIM/eSIM, storage and network permissions, so accounts never share
+  a device fingerprint or session, and losing one profile does not affect the others.
+- GrapheneOS was chosen over stock Android for strict profile isolation, per-app network and sensor
+  permissions, and no Google services in the bot profiles. Channel ownership stays on these phones,
+  so a compromised laptop or server cannot take over the channels.
 
 ### Observability
 
