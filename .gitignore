@@ -1,0 +1,7 @@
+.env
+*.bak*
+data/
+backups/
+*.png
+*.jpg
+credentials*
